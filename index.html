@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>نافذة رفع بيانات لغرض الشكوى</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(180deg, #17191c 0%, #0e0f10 100%);
+    color: #e6e6e6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* العلامة المائية */
+  body::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url('14CB1AC8-5C20-4ABE-8C85-3DF426A41645.png') no-repeat center;
+    background-size: 480px;
+    opacity: 0.05;
+    width: 600px;
+    height: 600px;
+    z-index: 0;
+  }
+
+  header {
+    text-align: center;
+    padding: 25px 10px;
+    background: #1a1d21;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    animation: fadeInDown 1s ease;
+    position: relative;
+    z-index: 2;
+  }
+  header .logo-wrapper {
+    display: inline-block;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #2d9f59;
+    box-shadow: 0 0 25px rgba(45,159,89,0.4);
+    animation: pulse 4.5s infinite ease-in-out;
+  }
+  header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  header h2 {
+    color: #aaa;
+    font-size: 17px;
+    margin: 10px 0 0;
+  }
+  header h1 {
+    color: #8fe388;
+    font-size: 22px;
+    margin-top: 5px;
+  }
+
+  .form-container {
+    max-width: 850px;
+    background: rgba(28,31,35,0.95);
+    margin: 40px auto;
+    padding: 30px 40px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.5);
+    animation: fadeInUp 1.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  label {
+    display: block;
+    margin: 15px 0 6px;
+    color: #8fe388;
+    font-weight: 600;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #262a2f;
+    color: #fff;
+    font-size: 15px;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #2d9f59;
+  }
+  .two-columns {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .two-columns > div { flex: 1; }
+
+  .difference-box {
+    background: #212428;
+    border: 1px solid #2d9f59;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    color: #8fe388;
+    transition: all 0.4s ease;
+  }
+
+  button {
+    background: #2d9f59;
+    border: none;
+    padding: 12px 30px;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+  }
+  button:hover {
+    background: #36b866;
+    transform: scale(1.03);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    margin-top: 30px;
+    padding: 10px;
+    border-top: 1px solid #333;
+    animation: fadeIn 2s ease;
+  }
+
+  /* الحركات */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(45,159,89,0.4); }
+    50% { box-shadow: 0 0 35px rgba(45,159,89,0.7); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrapper">
+    <img src="14CB1AC8-5C20-4ABE-8C85-3DF426A41645.png" alt="شعار المركز">
+  </div>
+  <h2>تجمع خبراء و موظفي مركز الخبرة القضائية و البحوث</h2>
+  <h1>نافذة رفع بيانات لغرض الشكوى</h1>
+</header>
+
+<section class="form-container">
+  <form>
+    <div class="two-columns">
+      <div>
+        <label for="name">الاسم الكامل</label>
+        <input type="text" id="name" placeholder="اكتب اسمك الكامل">
+      </div>
+      <div>
+        <label for="salary-status">حالة المرتب</label>
+        <select id="salary-status">
+          <option selected disabled>اختر الحالة</option>
+          <option>موقوف</option>
+          <option>مستمر</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div>
+        <label for="branch">الفرع</label>
+        <select id="branch">
+          <option selected disabled>اختر الفرع</option>
+          <option>بنغازي</option>
+          <option>طرابلس</option>
+          <option>البيضاء</option>
+          <option>مصراتة</option>
+          <option>سبها</option>
+          <option>بن وليد</option>
+        </select>
+      </div>
+      <div>
+        <label for="role">الصفة</label>
+        <select id="role" onchange="toggleExpertField()">
+          <option selected disabled>اختر الصفة</option>
+          <option>موظف</option>
+          <option>خبير قضائي</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="expert-field" style="display:none;">
+      <label for="specialty">الاختصاص</label>
+      <input type="text" id="specialty" placeholder="اكتب اختصاصك القضائي">
+    </div>
+
+    <div class="two-columns">
+      <div>
+        <label for="last-edit">تاريخ آخر تعديل وفقا لإدارة الميزانية</label>
+        <input type="date" id="last-edit">
+      </div>
+      <div>
+        <label for="edit-type">نوع التعديل</label>
+        <select id="edit-type">
+          <option selected disabled>اختر نوع التعديل</option>
+          <option>زيادة</option>
+          <option>تسوية</option>
+          <option>خصم</option>
+          <option>تعديل إداري</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div>
+        <label for="salary-before">قيمة الراتب قبل الصرف اللحظي</label>
+        <input type="number" id="salary-before" placeholder="أدخل القيمة بالدينار" oninput="calculateDifference()">
+      </div>
+      <div>
+        <label for="salary-after">قيمة الراتب اللحظي</label>
+        <input type="number" id="salary-after" placeholder="أدخل القيمة الحالية بالدينار" oninput="calculateDifference()">
+      </div>
+    </div>
+
+    <div id="difference" class="difference-box">الفرق بعد خصم 1٪ تكافل اجتماعي: —</div>
+
+    <label for="phone">رقم الهاتف</label>
+    <input type="tel" id="phone" placeholder="أدخل رقم هاتفك">
+
+    <label for="files">رفع ملفات أو مستندات</label>
+    <input type="file" id="files" multiple>
+
+    <button type="submit">إرسال البيانات</button>
+  </form>
+</section>
+
+<footer>
+  هذا الموقع لا يمثل جهة رسمية، وإنما نشاط تطوعي لمساعدة الزملاء بمركز الخبرة القضائية في جميع فروع ليبيا.
+</footer>
+
+<script>
+  function toggleExpertField() {
+    const role = document.getElementById("role").value;
+    document.getElementById("expert-field").style.display =
+      role === "خبير قضائي" ? "block" : "none";
+  }
+
+  function calculateDifference() {
+    const before = parseFloat(document.getElementById("salary-before").value) || 0;
+    const after  = parseFloat(document.getElementById("salary-after").value)  || 0;
+
+    if (!before || !after) {
+      document.getElementById("difference").textContent = "الفرق بعد خصم 1٪ من إجمالي المرتب: —";
+      return;
+    }
+
+    // خصم 1٪ من إجمالي المرتب بعد الصرف
+    const deduction = after * 0.01;
+
+    // الفرق بعد خصم 1٪ تكافل اجتماعي 
+    const diffAfterDeduction = (after - before) - deduction;
+
+    const diffBox = document.getElementById("difference");
+    const sign = diffAfterDeduction > 0 ? "+" : "";
+    diffBox.textContent = `الفرق بعد خصم 1٪ من إجمالي المرتب: ${sign}${diffAfterDeduction.toFixed(2)} د.ل`;
+    diffBox.style.color = diffAfterDeduction >= 0 ? "#8fe388" : "#e74c3c";
+  }
+</script>
+
+</body>
+</html>
